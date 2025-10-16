@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block title %}OTP Verification{% endblock %}
+{% block content %}
+<h1>Enter OTP</h1>
+<p class="muted">Open your Google Authenticator app and enter the 6‑digit code for this account.</p>
+{% if qr_url %}
+<div style="margin:10px 0; display:flex; align-items:center; gap:16px;">
+  <img alt="TOTP QR" src="{{ qr_url }}" width="160" height="160" style="border:1px solid var(--border); border-radius:10px; background:#fff;" />
+  <span class="muted">For account verification.</span>
+</div>
+{% endif %}
+
+<form method="post" style="margin-top:16px; display:flex; gap:12px; align-items:center; flex-wrap:wrap;">
+  {% csrf_token %}
+  {% if token %}<input type="hidden" name="t" value="{{ token }}" />{% endif %}
+  <input type="text" name="otp" placeholder="Enter 6-digit code" style="border:1px solid var(--border); border-radius:12px; padding:12px 14px; font-size:16px; min-width:220px;" required />
+  <button class="btn" type="submit" style="padding:14px 18px; border-radius:12px;">Verify &amp; Enable</button>
+  <a class="link" href="{% url 'logout' %}">Cancel</a>
+  <div class="muted">Time must be correct on your phone.</div>
+</form>
+{% endblock %}
+
+

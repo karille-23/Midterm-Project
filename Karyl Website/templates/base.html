@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Karyl Site{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --bg: #f8fafc; 
+            --card: #ffffff; 
+            --text: #0f172a; 
+            --muted: #64748b; 
+            --primary: #3b82f6; 
+            --primary-dark: #2563eb;
+            --primary-light: #dbeafe;
+            --secondary: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            --border: #e2e8f0; 
+            --border-light: #f1f5f9;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --radius: 12px;
+            --radius-sm: 8px;
+            --radius-lg: 16px;
+        }
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            font-family: 'Inter', 'Montserrat', ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Arial, "Apple Color Emoji", "Segoe UI Emoji"; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+            color: var(--text); 
+            -webkit-font-smoothing: antialiased; 
+            -moz-osx-font-smoothing: grayscale; 
+            font-size: 16px; 
+            display: flex; 
+            min-height: 100vh; 
+            flex-direction: column; 
+            line-height: 1.6;
+        }
+        .container { 
+            max-width: 1200px; 
+            margin: 2rem auto; 
+            padding: 0 1rem; 
+            flex: 1 0 auto; 
+        }
+        .card { 
+            background: var(--card); 
+            border: 1px solid var(--border); 
+            border-radius: var(--radius-lg); 
+            padding: 2rem; 
+            box-shadow: var(--shadow-xl); 
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        h1 { 
+            margin: 0 0 1rem; 
+            font-weight: 700; 
+            font-size: 2.5rem; 
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h2 { 
+            margin: 0 0 0.75rem; 
+            font-weight: 600; 
+            font-size: 1.875rem; 
+            color: var(--text);
+        }
+        h3 { 
+            margin: 0 0 0.5rem; 
+            font-weight: 600; 
+            font-size: 1.5rem; 
+            color: var(--text);
+        }
+        .nav-actions { float: right; }
+        p.muted { 
+            margin: 0 0 1.25rem; 
+            color: var(--muted); 
+            font-size: 1.125rem; 
+            line-height: 1.7;
+        }
+        form { display: grid; gap: 1rem; }
+        label { 
+            font-size: 0.875rem; 
+            color: var(--muted); 
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+        input, textarea, select { 
+            width: 100%; 
+            background: #ffffff; 
+            border: 2px solid var(--border); 
+            color: var(--text); 
+            padding: 0.875rem 1rem; 
+            border-radius: var(--radius); 
+            outline: none; 
+            transition: all 0.2s ease; 
+            font-size: 1rem; 
+            font-family: inherit;
+        }
+        input::placeholder, textarea::placeholder { color: #94a3b8; }
+        input:focus, textarea:focus, select:focus { 
+            border-color: var(--primary); 
+            box-shadow: 0 0 0 3px var(--primary-light); 
+            transform: translateY(-1px);
+        }
+        .btn { 
+            appearance: none; 
+            border: 2px solid transparent; 
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark)); 
+            color: white; 
+            padding: 0.875rem 1.5rem; 
+            border-radius: var(--radius); 
+            cursor: pointer; 
+            font-weight: 600; 
+            transition: all 0.2s ease; 
+            font-size: 1rem; 
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            text-decoration: none;
+        }
+        .btn:hover { 
+            transform: translateY(-2px); 
+            box-shadow: var(--shadow-lg); 
+            filter: brightness(1.05);
+        }
+        .btn:active { transform: translateY(0); }
+        .btn-secondary { 
+            background: #ffffff; 
+            color: var(--text); 
+            border-color: var(--border);
+        }
+        .btn-secondary:hover { 
+            background: var(--border-light); 
+            border-color: var(--primary);
+        }
+        .btn-success { 
+            background: linear-gradient(135deg, var(--success), #059669); 
+        }
+        .btn-warning { 
+            background: linear-gradient(135deg, var(--warning), #d97706); 
+        }
+        .btn-danger { 
+            background: linear-gradient(135deg, var(--error), #dc2626); 
+        }
+        .row { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            gap: 0.5rem; 
+            flex-wrap: wrap;
+        }
+        .link { 
+            color: var(--primary); 
+            font-size: 0.875rem; 
+            text-decoration: none; 
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        .link:hover { 
+            text-decoration: underline; 
+            color: var(--primary-dark);
+        }
+        .errorlist { 
+            margin: 0 0 0.5rem; 
+            padding: 0; 
+            list-style: none; 
+            color: var(--error); 
+            font-size: 0.875rem; 
+        }
+        .messages { 
+            margin: 0 0 1rem; 
+            padding: 0; 
+            list-style: none; 
+            font-size: 0.875rem; 
+        }
+        .messages li { 
+            padding: 0.75rem 1rem; 
+            border: 1px solid var(--border); 
+            border-radius: var(--radius); 
+            background: var(--border-light); 
+            margin-bottom: 0.5rem;
+        }
+        .messages li.success { 
+            background: #ecfdf5; 
+            border-color: #a7f3d0; 
+            color: #065f46;
+        }
+        .messages li.error { 
+            background: #fef2f2; 
+            border-color: #fecaca; 
+            color: #991b1b;
+        }
+        .messages li.warning { 
+            background: #fffbeb; 
+            border-color: #fed7aa; 
+            color: #92400e;
+        }
+        /* Loading overlay */
+        .loading-overlay { 
+            position: fixed; 
+            inset: 0; 
+            background: rgba(255,255,255,0.8); 
+            backdrop-filter: blur(4px); 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 9999; 
+            display: none;
+        }
+        .spinner { 
+            width: 48px; 
+            height: 48px; 
+            border: 4px solid var(--border); 
+            border-top-color: var(--primary); 
+            border-radius: 50%; 
+            animation: spin 1s linear infinite; 
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .container { padding: 0 0.75rem; margin: 1rem auto; }
+            .card { padding: 1.5rem; }
+            h1 { font-size: 2rem; }
+            .btn { padding: 0.75rem 1.25rem; font-size: 0.875rem; }
+        }
+    </style>
+</head>
+<body>
+    {% include 'partials/navbar.html' %}
+    <div id="global-loading" class="loading-overlay" style="display:none;">
+        <div class="spinner"></div>
+    </div>
+    <div class="container">
+        {% block before_card %}{% endblock %}
+        <div class="card">
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                <li>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+    {% include 'partials/footer.html' %}
+    <script>
+    (function(){
+        var overlay = document.getElementById('global-loading');
+        function show(){ if(overlay){ overlay.style.display='flex'; } }
+        // Show on any form submit
+        document.addEventListener('submit', function(e){
+            // ignore GET forms that don't navigate (still ok to show)
+            show();
+        }, true);
+        // Show on navigation clicks
+        document.addEventListener('click', function(e){
+            var t = e.target;
+            // climb to link or button
+            while(t && t !== document){
+                if(t.matches && (t.matches('a[href]') || t.matches('button') || t.matches('[type="submit"]'))){
+                    // allow opt-out
+                    if(t.hasAttribute('data-no-loading')) return;
+                    // open in new tab should not block
+                    if(t.tagName==='A' && (t.getAttribute('target')==='_blank')) return;
+                    show();
+                    return;
+                }
+                t = t.parentNode;
+            }
+        }, true);
+        // Auto-hide flash messages after a time limit
+        var uls = document.querySelectorAll('.messages');
+        uls.forEach(function(ul){
+            setTimeout(function(){
+                ul.style.transition = 'opacity .35s ease';
+                ul.style.opacity = '0';
+                setTimeout(function(){ if(ul && ul.parentNode){ ul.parentNode.removeChild(ul); } }, 400);
+            }, 5000); // 5s timeout
+        });
+    })();
+    </script>
+</body>
+</html>
+
+

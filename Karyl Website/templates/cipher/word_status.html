@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Word of the Day{% endblock %}
+{% block content %}
+<h1>Word of the Day</h1>
+<p class="muted">This is what was sent to your email:</p>
+<div style="padding:12px; border:1px solid var(--border); border-radius:10px; background:#fff;">{{ message }}</div>
+<p class="muted" style="margin-top:8px;">{{ status }}</p>
+{% endblock %}
+
+

@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% block title %}Fruits{% endblock %}
+{% block before_card %}{% endblock %}
+
+{% block content %}
+<div class="topbar">
+  <h1 style="margin:0;">Fruit Catalog</h1>
+  <form method="get" class="top-search" style="margin:0;">
+    <div class="search-wrap">
+      <input type="text" name="q" value="{{ params.q }}" placeholder="Search fruit or family" />
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#6b7280" d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5Zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14Z"/></svg>
+    </div>
+  </form>
+  </div>
+<p class="muted" style="margin-top:6px;">Data fetched from the public Fruityvice API.</p>
+
+{% if error_message %}
+  <div style="padding:12px; border:1px solid var(--border); border-radius:8px; background:#fff4f4; color:#7f1d1d;">{{ error_message }}</div>
+{% endif %}
+
+
+<div class="layout">
+  <div class="fruit-grid">
+  {% for f in fruits %}
+    <div class="fruit-card">
+      <div class="fruit-name">{{ f.name }}</div>
+      <div class="fruit-family">{{ f.family }} · {{ f.genus }}</div>
+      {% if f.nutritions %}
+      <ul class="fruit-nutri">
+        <li><strong>Calories</strong> {{ f.nutritions.calories }}</li>
+        <li><strong>Carbs</strong> {{ f.nutritions.carbohydrates }} g</li>
+        <li><strong>Protein</strong> {{ f.nutritions.protein }} g</li>
+        <li><strong>Sugar</strong> {{ f.nutritions.sugar }} g</li>
+      </ul>
+      {% endif %}
+    </div>
+  {% empty %}
+    <div class="muted">No fruits found.</div>
+  {% endfor %}
+  </div>
+</div>
+
+{% if page_obj %}
+  <div class="pager">
+    {% if page_obj.has_previous %}
+      <a class="btn btn-secondary" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+    {% else %}
+      <span class="btn btn-secondary disabled">Previous</span>
+    {% endif %}
+
+    <span class="muted">Page {{ page_obj.number }} of {{ paginator.num_pages }}</span>
+
+    {% if page_obj.has_next %}
+      <a class="btn btn-secondary" href="?page={{ page_obj.next_page_number }}">Next</a>
+    {% else %}
+      <span class="btn btn-secondary disabled">Next</span>
+    {% endif %}
+  </div>
+{% endif %}
+
+<style>
+.layout { width: 100%; box-sizing: border-box; }
+.filter-form .group { display:flex; flex-direction:column; margin-bottom:10px; }
+.filter-form label { font-size:13px; color: var(--muted); margin-bottom:4px; }
+.filter-form input { border:1px solid var(--border); border-radius:10px; padding:8px 10px; font-size:14px; }
+.filter-form .split { display:grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.filter-form .actions { display:flex; gap:8px; margin-top:8px; }
+.fruit-grid { display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.fruit-card { background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:14px; box-shadow: 0 2px 8px rgba(15,23,42,.06); overflow:hidden; }
+.fruit-name { font-weight:700; margin-bottom: 4px; }
+.fruit-family { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.fruit-nutri { list-style:none; padding:0; margin:0; display:grid; row-gap:4px; font-size:14px; }
+.fruit-nutri strong { font-weight:600; margin-right:6px; }
+.pager { margin-top:16px; display:flex; align-items:center; justify-content:center; gap:12px; }
+.pager .btn { border:1px solid var(--border); padding:8px 12px; border-radius:10px; text-decoration:none; color: var(--text); background:#fff; }
+.pager .btn.disabled { opacity:.4; pointer-events:none; }
+.topbar { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.top-search { margin: 8px 0 16px 0; display:flex; justify-content:flex-end; }
+.top-search .search-wrap { position:relative; width: 320px; }
+.top-search input { width:100%; border:1px solid var(--border); border-radius:10px; padding:8px 36px 8px 10px; font-size:14px; }
+.top-search .icon { position:absolute; right:10px; top:50%; transform: translateY(-50%); width:18px; height:18px; }
+</style>
+
+{% endblock %}
+
+

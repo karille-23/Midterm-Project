@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Two-Factor Setup{% endblock %}
+{% block content %}
+<h1>Enable Two-Factor Authentication</h1>
+<p class="muted">Scan the QR code below with Google Authenticator, then enter the 6-digit code.</p>
+
+<div style="display:flex; gap:20px; align-items:center;">
+  <img alt="TOTP QR" src="{{ qr_url }}" width="180" height="180" style="border:1px solid var(--border); border-radius:12px; background:#fff;" />
+  <div>
+    <div class="muted">Secret (manual setup):</div>
+    <code>{{ secret }}</code>
+  </div>
+</div>
+
+<form method="post" action="{% url 'verify_otp' %}" style="margin-top:16px; display:flex; gap:10px; align-items:center;">
+  {% csrf_token %}
+  <input type="text" name="otp" placeholder="Enter 6-digit code" style="border:1px solid var(--border); border-radius:10px; padding:10px 12px; font-size:16px;" required />
+  <button class="btn" type="submit">Verify & Enable</button>
+  <a class="link" href="{% url 'logout' %}">Cancel</a>
+  <div class="muted">Time must be correct on your phone.</div>
+  </form>
+{% endblock %}
+
+

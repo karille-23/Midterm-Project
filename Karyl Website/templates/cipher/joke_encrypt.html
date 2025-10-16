@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Joke Encrypt{% endblock %}
+{% block content %}
+<h1>Joke Encryption</h1>
+<p class="muted">Fetched a random joke, encrypted with Atbash, Caesar(+3), and Vigenère(KEY). Each result is rendered as a QR.</p>
+
+<form method="post" class="controls" style="display:flex; gap:12px; align-items:center;">
+  {% csrf_token %}
+  <div>Shift (Caesar): <input type="number" name="shift" value="{{ shift }}" style="width:80px; border:1px solid var(--border); border-radius:8px; padding:6px 8px;" /></div>
+  <div>Key (Vigenère): <input type="text" name="key" value="{{ key }}" style="width:140px; border:1px solid var(--border); border-radius:8px; padding:6px 8px;" /></div>
+  <button class="btn" type="submit">Regenerate Joke & QR</button>
+</form>
+
+<div class="joke-box">Original: {{ joke }}</div>
+
+<div class="qr-grid">
+  <div class="card-mini">
+    <h3>Atbash</h3>
+    <img alt="Atbash QR" src="{{ atbash_qr }}" width="180" height="180" />
+  </div>
+  <div class="card-mini">
+    <h3>Caesar ({{ shift }})</h3>
+    <img alt="Caesar QR" src="{{ caesar_qr }}" width="180" height="180" />
+  </div>
+  <div class="card-mini">
+    <h3>Vigenère ({{ key }})</h3>
+    <img alt="Vigenere QR" src="{{ vigenere_qr }}" width="180" height="180" />
+  </div>
+</div>
+
+<style>
+.joke-box { padding:12px; border:1px solid var(--border); border-radius:10px; background:#fff; margin-bottom:12px; }
+.qr-grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+.card-mini { background:#ffffff; border:1px solid var(--border); border-radius:12px; padding:12px; text-align:center; box-shadow: 0 2px 8px rgba(15,23,42,.06); }
+.card-mini h3 { margin: 0 0 8px 0; font-size:16px; }
+</style>
+{% endblock %}
+
+
